@@ -233,7 +233,7 @@ router.delete('/:id', (req: Request, res: Response, next: NextFunction) => {
  * GET /api/inventory/stats/summary
  * Get inventory statistics
  */
-router.get('/stats/summary', (req: Request, res: Response) => {
+router.get('/stats/summary', (_req: Request, res: Response) => {
   const totalItems = inventoryData.reduce((sum, item) => sum + item.quantity, 0);
   const totalProducts = inventoryData.length;
   const warehouses = [...new Set(inventoryData.map(item => item.warehouse))];

@@ -14,7 +14,7 @@ const upload = multer({
   limits: {
     fileSize: 25 * 1024 * 1024, // 25MB limit (Whisper API limit)
   },
-  fileFilter: (req, file, cb) => {
+  fileFilter: (_req, file, cb) => {
     const allowedMimeTypes = [
       'audio/mpeg',
       'audio/mp3',
@@ -75,7 +75,6 @@ router.post('/synthesize', async (req: Request, res: Response, next: NextFunctio
     }
 
     // Check cache first
-    const cacheKey = audioCacheService.generatePublicKey(text);
     const { buffer, fromCache } = await audioCacheService.getOrSet(
       text,
       () => elevenlabsService.textToSpeech({ text, voiceId })
@@ -156,7 +155,7 @@ router.post(
  * GET /api/voice/voices
  * Get available ElevenLabs voices
  */
-router.get('/voices', async (req: Request, res: Response, next: NextFunction) => {
+router.get('/voices', async (_req: Request, res: Response, next: NextFunction) => {
   try {
     const voices = await elevenlabsService.getVoices();
 
@@ -173,7 +172,7 @@ router.get('/voices', async (req: Request, res: Response, next: NextFunction) =>
  * GET /api/voice/cache/stats
  * Get audio cache statistics
  */
-router.get('/cache/stats', (req: Request, res: Response) => {
+router.get('/cache/stats', (_req: Request, res: Response) => {
   const stats = audioCacheService.getStats();
 
   res.json({
@@ -186,7 +185,7 @@ router.get('/cache/stats', (req: Request, res: Response) => {
  * DELETE /api/voice/cache
  * Clear audio cache
  */
-router.delete('/cache', async (req: Request, res: Response, next: NextFunction) => {
+router.delete('/cache', async (_req: Request, res: Response, next: NextFunction) => {
   try {
     await audioCacheService.clearAll();
 

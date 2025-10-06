@@ -51,7 +51,7 @@ export class VoiceCommandService {
     if (elevenlabsService.isConfigured()) {
       try {
         const cacheKey = audioCacheService.generatePublicKey(responseMessage);
-        const { fromCache } = await audioCacheService.getOrSet(
+        await audioCacheService.getOrSet(
           responseMessage,
           () => elevenlabsService.textToSpeech({ text: responseMessage })
         );
